@@ -320,7 +320,9 @@ def EMAP_attack(oracle):
     while(ID_R_bits & lower_half_mask) != lower_half_mask:
         # If the recovered right half is not complete, run the protocol again to get more bits
         (curr_out, K1_tau, K3, K4_tau, n1_tau, n2, tau, phi) = attack(curr_out, oracle)
-        
+        # impersonate query (inside attack) learns no new ID bit: repeat last count
+        ID_masks.append(ID_masks[-1])
+
         next_out, oracle = oracle.protocolRun1()
         next_IDP = next_out['IDP']
         
